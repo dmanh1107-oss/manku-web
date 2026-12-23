@@ -539,9 +539,9 @@ const STUDY_SCHEDULE = [
 // Tạo URL Google Translate TTS đúng giọng Việt/Hàn
 // Tạo URL Google Translate TTS trực tiếp (hoạt động tốt nhất với referrerPolicy="no-referrer")
 function getTTSUrl(text, lang) {
-  const safeText = (text || '').slice(0, 180);
-  return `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(safeText)}&tl=${lang}&client=tw-ob`;
-}
+     const safeText = (text || '').slice(0, 180);
+     return `/api/tts?tl=${lang}&q=${encodeURIComponent(safeText)}`;
+   }
 
 export default function App() {
   // State lưu vào localStorage
