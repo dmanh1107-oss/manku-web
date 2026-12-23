@@ -17,7 +17,11 @@ import {
   FileText,
   Sparkles,
   Trash2,
-  Play
+  Play,
+  User,
+  LogOut,
+  LogIn,
+  UserPlus
 } from 'lucide-react';
 
 // Bảng màu Pastel Pop lấy cảm hứng từ thiết kế Neo-Soft
@@ -536,46 +540,85 @@ const STUDY_SCHEDULE = [
   { date: '2026-12-28', label: '28/12', title: 'Tổng ôn toàn bộ (Lần 1)', desc: 'Ôn lại toàn bộ tab "Cần ôn lại" & luyện tốc độ' },
   { date: '2026-12-29', label: '29/12', title: 'Tổng ôn & Ngày thi 🎯', desc: 'Xem lướt ghi chú từ vựng, giữ tinh thần tự tin!' }
 ];
-// Tạo URL Google Translate TTS đúng giọng Việt/Hàn
-// Tạo URL Google Translate TTS trực tiếp (hoạt động tốt nhất với referrerPolicy="no-referrer")
+
+// Tạo URL Google Translate TTS qua API proxy trên Vercel
 function getTTSUrl(text, lang) {
-     const safeText = (text || '').slice(0, 180);
-     return `/api/tts?tl=${lang}&q=${encodeURIComponent(safeText)}`;
-   }
+  const safeText = (text || '').slice(0, 180);
+  return `/api/tts?tl=${lang}&q=${encodeURIComponent(safeText)}`;
+}
+
+// Khóa lưu trữ danh sách tài khoản (mỗi tài khoản có tiến độ riêng)
+const USERS_STORAGE_KEY = 'manku_multi_users_list';
+const CURRENT_USER_KEY = 'manku_multi_current_user';
 
 export default function App() {
-  // State lưu vào localStorage
-  const [progress, setProgress] = useState(() => {
+  // Quản lý tài khoản đăng nhập
+  const [currentUser, setCurrentUser] = useState(() => {
     try {
-      const saved = localStorage.getItem('manku_sejong_progress');
-      return saved ? JSON.parse(saved) : {};
+      return localStorage.getItem(CURRENT_USER_KEY) || '';
     } catch {
-      return {};
+      return '';
     }
   });
+  const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
+  const [usernameInput, setUsernameInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
+  const [authError, setAuthError] = useState('');
 
-  const [completedDays, setCompletedDays] = useState(() => {
-    try {
-      const saved = localStorage.getItem('manku_sejong_days');
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
+  // State tiến độ & lịch học RIÊNG theo từng tài khoản
+  const [progress, setProgress] = useState({});
+  const [completedDays, setCompletedDays] = useState({});
+
+  // Tải tiến độ khi currentUser thay đổi
+  useEffect(() => {
+    if (!currentUser) {
+      setProgress({});
+      setCompletedDays({});
+      return;
     }
-  });
+    try {
+      const savedProg = localStorage.getItem(`manku_user_${currentUser}_progress`);
+      const savedDays = localStorage.getItem(`manku_user_${currentUser}_days`);
+      setProgress(savedProg ? JSON.parse(savedProg) : {});
+      setCompletedDays(savedDays ? JSON.parse(savedDays) : {});
+    } catch {
+      setProgress({});
+      setCompletedDays({});
+    }
+  }, [currentUser]);
+
+  // Lưu tiến độ riêng khi thay đổi
+  useEffect(() => {
+    if (!currentUser) return;
+    try {
+      localStorage.setItem(`manku_user_${currentUser}_progress`, JSON.stringify(progress));
+    } catch {
+      // ignore storage errors
+    }
+  }, [progress, currentUser]);
+
+  useEffect(() => {
+    if (!currentUser) return;
+    try {
+      localStorage.setItem(`manku_user_${currentUser}_days`, JSON.stringify(completedDays));
+    } catch {
+      // ignore storage errors
+    }
+  }, [completedDays, currentUser]);
 
   // State điều hướng & luyện tập
-  const [activeView, setActiveView] = useState('practice'); // 'practice' | 'review' | 'schedule'
+  const [activeView, setActiveView] = useState('practice');
   const [selectedLessonId, setSelectedLessonId] = useState(LESSONS_DATA[0].id);
   const [selectedPartIndex, setSelectedPartIndex] = useState(0);
-  const [stage, setStage] = useState('sentence'); // 'sentence' | 'paragraph'
-  const [practiceMode, setPracticeMode] = useState('text'); // 'text' | 'audioOnly'
-  const [direction, setDirection] = useState('vi-ko'); // 'vi-ko' | 'ko-vi'
+  const [stage, setStage] = useState('sentence');
+  const [practiceMode, setPracticeMode] = useState('text');
+  const [direction, setDirection] = useState('vi-ko');
   const [sentenceIndex, setSentenceIndex] = useState(0);
   const [userInput, setUserInput] = useState('');
   const [showAnswer, setShowAnswer] = useState(false);
-  const [checkResult, setCheckResult] = useState(null); // null | 'correct' | 'wrong'
+  const [checkResult, setCheckResult] = useState(null);
 
-  // State Giai đoạn 2 (nhiều ô input theo từng câu)
+  // State Giai đoạn 2
   const [paraInputs, setParaInputs] = useState({});
   const [paraRevealed, setParaRevealed] = useState({});
 
@@ -586,22 +629,144 @@ export default function App() {
   const mediaRecorderRef = useRef(null);
   const chunksRef = useRef([]);
 
-  // Lưu localStorage khi progress / completedDays thay đổi
-  useEffect(() => {
-    try {
-      localStorage.setItem('manku_sejong_progress', JSON.stringify(progress));
-    } catch {
-      // ignore storage errors
+  // Xử lý Đăng ký / Đăng nhập
+  const handleAuthSubmit = (e) => {
+    e.preventDefault();
+    setAuthError('');
+    const uname = usernameInput.trim().toLowerCase();
+    const pwd = passwordInput.trim();
+    if (!uname || !pwd) {
+      setAuthError('Vui lòng nhập đầy đủ tên tài khoản và mật khẩu.');
+      return;
     }
-  }, [progress]);
+    let users = {};
+    try {
+      users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '{}');
+    } catch {
+      users = {};
+    }
 
-  useEffect(() => {
-    try {
-      localStorage.setItem('manku_sejong_days', JSON.stringify(completedDays));
-    } catch {
-      // ignore storage errors
+    if (authMode === 'register') {
+      if (users[uname]) {
+        setAuthError('Tên tài khoản này đã tồn tại. Vui lòng chọn tên khác hoặc chuyển sang Đăng nhập.');
+        return;
+      }
+      users[uname] = { password: pwd, createdAt: new Date().toISOString() };
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+      localStorage.setItem(CURRENT_USER_KEY, uname);
+      setCurrentUser(uname);
+    } else {
+      if (!users[uname] || users[uname].password !== pwd) {
+        setAuthError('Sai tên tài khoản hoặc mật khẩu.');
+        return;
+      }
+      localStorage.setItem(CURRENT_USER_KEY, uname);
+      setCurrentUser(uname);
     }
-  }, [completedDays]);
+    setUsernameInput('');
+    setPasswordInput('');
+  };
+
+  const handleLogout = () => {
+    stopRecording();
+    localStorage.removeItem(CURRENT_USER_KEY);
+    setCurrentUser('');
+  };
+
+  // Màn hình Đăng nhập / Đăng ký khi chưa đăng nhập
+  if (!currentUser) {
+    return (
+      <div className="min-h-screen w-full bg-[#ECE9F6] flex items-center justify-center p-4 font-sans">
+        <div className="w-full max-w-md bg-white rounded-3xl p-7 shadow-sm border border-white/80 space-y-6">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#121212] text-white flex items-center justify-center shrink-0">
+              <Sparkles className="w-6 h-6" />
+            </div>
+            <div>
+              <h1 className="font-bold text-lg text-[#1A1A1A] leading-tight">
+                Ôn tập biên phiên dịch cùng Manku
+              </h1>
+              <p className="text-xs text-neutral-500 mt-0.5">
+                Bản nhiều người dùng — Mỗi tài khoản lưu tiến độ riêng
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-1.5 bg-[#F4F2FA] p-1.5 rounded-2xl">
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMode('login');
+                setAuthError('');
+              }}
+              className={`py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                authMode === 'login' ? 'bg-[#121212] text-white' : 'text-neutral-600'
+              }`}
+            >
+              <LogIn className="w-3.5 h-3.5" /> Đăng nhập
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMode('register');
+                setAuthError('');
+              }}
+              className={`py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                authMode === 'register' ? 'bg-[#121212] text-white' : 'text-neutral-600'
+              }`}
+            >
+              <UserPlus className="w-3.5 h-3.5" /> Tạo tài khoản
+            </button>
+          </div>
+
+          <form onSubmit={handleAuthSubmit} className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-neutral-600 mb-1.5">
+                Tên tài khoản (không dấu, ví dụ: minhanh)
+              </label>
+              <input
+                type="text"
+                value={usernameInput}
+                onChange={(e) => setUsernameInput(e.target.value)}
+                placeholder="Nhập tên tài khoản..."
+                className="w-full rounded-2xl border border-neutral-200 bg-[#FAF9FD] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#121212]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-neutral-600 mb-1.5">
+                Mật khẩu
+              </label>
+              <input
+                type="password"
+                value={passwordInput}
+                onChange={(e) => setPasswordInput(e.target.value)}
+                placeholder="Nhập mật khẩu..."
+                className="w-full rounded-2xl border border-neutral-200 bg-[#FAF9FD] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#121212]"
+              />
+            </div>
+
+            {authError && (
+              <p className="text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl border border-rose-200">
+                {authError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full py-3 rounded-2xl bg-[#121212] text-white text-sm font-bold hover:opacity-90 transition"
+            >
+              {authMode === 'login' ? 'Đăng nhập để học' : 'Tạo tài khoản & Bắt đầu học'}
+            </button>
+          </form>
+
+          <p className="text-[11px] text-center text-neutral-400">
+            Tiến độ từng người được tách riêng theo tài khoản trên trình duyệt này.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   // Lấy dữ liệu bài hiện tại
   const currentLesson = LESSONS_DATA.find((l) => l.id === selectedLessonId) || LESSONS_DATA[0];
@@ -620,35 +785,28 @@ export default function App() {
   const today = new Date();
   const daysLeft = Math.max(0, Math.ceil((examDate - today) / (1000 * 60 * 60 * 24)));
 
-  // Tính tiến độ từng bài
   const getLessonCompletion = (lesson) => {
     let total = 0;
     let correct = 0;
     lesson.parts.forEach((p) => {
       p.items.forEach((_, idx) => {
         total += 1;
-        if (progress[`${p.id}-${idx}`] === 'correct') {
-          correct += 1;
-        }
+        if (progress[`${p.id}-${idx}`] === 'correct') correct += 1;
       });
     });
     return { correct, total, percent: total ? Math.round((correct / total) * 100) : 0 };
   };
 
-  // Lấy danh sách câu cần ôn lại (đánh dấu 'wrong')
   const reviewItems = [];
   LESSONS_DATA.forEach((lesson) => {
     lesson.parts.forEach((part) => {
       part.items.forEach((item, idx) => {
         const key = `${part.id}-${idx}`;
-        if (progress[key] === 'wrong') {
-          reviewItems.push({ key, lesson, part, item, idx });
-        }
+        if (progress[key] === 'wrong') reviewItems.push({ key, lesson, part, item, idx });
       });
     });
   });
 
-  // Reset khi chuyển câu
   const goToSentence = (newIdx) => {
     if (newIdx < 0 || newIdx >= currentPart.items.length) return;
     stopRecording();
@@ -673,7 +831,6 @@ export default function App() {
     setParaRevealed({});
   };
 
-  // Chuẩn hóa chuỗi để so sánh đáp án (bỏ dấu câu, khoảng trắng thừa, chữ hoa/thường)
   const normalizeText = (str) =>
     (str || '')
       .toLowerCase()
@@ -681,7 +838,6 @@ export default function App() {
       .replace(/\s+/g, ' ')
       .trim();
 
-  // Kiểm tra đáp án khi ấn Enter hoặc bấm nút Kiểm tra
   const handleCheckAnswer = () => {
     if (!userInput.trim()) return;
     const isCorrect = normalizeText(userInput) === normalizeText(targetText);
@@ -691,18 +847,14 @@ export default function App() {
     markProgress(currentKey, result);
   };
 
-  // Đánh dấu Đúng / Chưa đúng
   const markProgress = (key, status) => {
     setProgress((prev) => ({ ...prev, [key]: status }));
   };
 
-  // Bắt đầu / Dừng ghi âm bằng Micro
   const startRecording = async () => {
     setRecordError('');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setRecordError(
-        'Trình duyệt hoặc Google Sites đang chặn quyền Micro (do chạy trong iframe). Hãy mở web bằng đường link riêng (Vercel/Netlify/GitHub Pages) để ghi âm.'
-      );
+      setRecordError('Trình duyệt không hỗ trợ ghi âm Micro.');
       return;
     }
     try {
@@ -722,9 +874,7 @@ export default function App() {
       setIsRecording(true);
     } catch {
       setIsRecording(false);
-      setRecordError(
-        'Không thể truy cập Micro. Hãy kiểm tra quyền Micro của trình duyệt (biểu tượng ổ khóa trên thanh địa chỉ) hoặc mở web ngoài khung Google Sites.'
-      );
+      setRecordError('Không thể truy cập Micro. Hãy kiểm tra quyền Micro trên trình duyệt.');
     }
   };
 
@@ -737,33 +887,27 @@ export default function App() {
 
   const currentStatus = progress[currentKey];
 
-  // Đọc dự phòng bằng SpeechSynthesis của trình duyệt (ưu tiên giọng Natural / tiếng Việt chuẩn trên Edge/Chrome)
-  const speakBrowserTTS = (text, lang) => {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = lang === 'ko' ? 'ko-KR' : 'vi-VN';
-
-    const voices = window.speechSynthesis.getVoices();
-    const prefix = lang === 'ko' ? 'ko' : 'vi';
-    const langVoices = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
-
-    // Ưu tiên giọng Natural / Online (Microsoft Edge) hoặc Google Tiếng Việt
-    const bestVoice =
-      langVoices.find((v) => /natural|online|hoaimy|namminh|google/i.test(v.name)) ||
-      langVoices[0];
-
-    if (bestVoice) utter.voice = bestVoice;
-    utter.rate = 0.95;
-    window.speechSynthesis.speak(utter);
-  };
-
   return (
     <div className="min-h-screen w-full bg-[#ECE9F6] text-[#1A1A1A] p-4 lg:p-6 font-sans">
       <div className="w-full flex flex-col lg:flex-row gap-6 items-start">
         {/* SIDEBAR */}
         <aside className="w-full lg:w-[340px] xl:w-[380px] shrink-0 lg:sticky lg:top-6 space-y-4">
           <div className="bg-white rounded-3xl p-5 shadow-sm border border-white/80">
+            <div className="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-neutral-100">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 rounded-full bg-[#E0E7FF] text-[#3730A3] flex items-center justify-center shrink-0">
+                  <User className="w-4 h-4" />
+                </div>
+                <span className="text-xs font-bold truncate">{currentUser}</span>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="text-[11px] font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-xl flex items-center gap-1 shrink-0"
+              >
+                <LogOut className="w-3.5 h-3.5" /> Đăng xuất
+              </button>
+            </div>
+
             <div className="flex items-center gap-3 mb-4">
               <div className="w-11 h-11 rounded-2xl bg-[#121212] text-white flex items-center justify-center shrink-0">
                 <Sparkles className="w-5 h-5" />
@@ -778,7 +922,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* 3 Tab chuyển chế độ chính (giữ gọn trên 1 hàng) */}
             <div className="grid grid-cols-3 gap-1.5 bg-[#F4F2FA] p-1.5 rounded-2xl mb-4">
               <button
                 onClick={() => setActiveView('practice')}
@@ -817,8 +960,7 @@ export default function App() {
               </button>
             </div>
 
-            {/* Danh sách bài học */}
-            <div className="space-y-2.5 max-h-[68vh] overflow-y-auto pr-1">
+            <div className="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
               {LESSONS_DATA.map((lesson, idx) => {
                 const style = PASTEL_STYLES[idx % PASTEL_STYLES.length];
                 const stat = getLessonCompletion(lesson);
@@ -861,20 +1003,18 @@ export default function App() {
         {/* MAIN CONTENT */}
         <main className="flex-1 w-full min-w-0 space-y-4">
           {activeView === 'schedule' ? (
-            /* VIEW: LỊCH ÔN TẬP CÁ NHÂN */
             <div className="bg-white rounded-3xl p-6 shadow-sm border border-white/80 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-xl font-bold flex items-center gap-2">
-                    <Calendar className="w-5 h-5" />
-                    Lịch ôn tập cá nhân
+                    <Calendar className="w-5 h-5" /> Lịch ôn tập của {currentUser}
                   </h2>
                   <p className="text-sm text-neutral-500 mt-1">
-                    Phân bổ từ 23/12 đến ngày thi <strong>29/12/2026</strong> (kèm 2 ngày 28–29/12 tổng ôn).
+                    Phân bổ từ 23/12 đến ngày thi <strong>29/12/2026</strong>.
                   </p>
                 </div>
                 <div className="bg-[#FFE1EC] text-[#9D174D] px-4 py-2 rounded-2xl font-bold text-sm">
-                  Còn {daysLeft} ngày đến kỳ thi 🎯
+                  Còn {daysLeft} ngày 🎯
                 </div>
               </div>
 
@@ -911,19 +1051,11 @@ export default function App() {
               </div>
             </div>
           ) : activeView === 'review' ? (
-            /* VIEW: CẦN ÔN LẠI (CÁC CÂU ĐÃ ĐÁNH DẤU SAI) */
             <div className="bg-white rounded-3xl p-6 shadow-sm border border-white/80 space-y-5">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-xl font-bold flex items-center gap-2">
-                    <AlertCircle className="w-5 h-5 text-rose-500" />
-                    Danh sách câu cần ôn lại ({reviewItems.length})
-                  </h2>
-                  <p className="text-sm text-neutral-500 mt-1">
-                    Các câu bạn đánh dấu <strong>Chưa đúng</strong> sẽ được tự động gom vào đây.
-                  </p>
-                </div>
-              </div>
+              <h2 className="text-xl font-bold flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 text-rose-500" />
+                Câu cần ôn lại của {currentUser} ({reviewItems.length})
+              </h2>
 
               {reviewItems.length === 0 ? (
                 <div className="bg-[#DCFCE7] text-[#166534] rounded-2xl p-8 text-center">
@@ -942,8 +1074,7 @@ export default function App() {
                           onClick={() => markProgress(key, 'correct')}
                           className="px-3 py-1.5 rounded-xl bg-[#121212] text-white text-xs font-semibold flex items-center gap-1 hover:opacity-90"
                         >
-                          <Check className="w-3.5 h-3.5" />
-                          Đã thuộc
+                          <Check className="w-3.5 h-3.5" /> Đã thuộc
                         </button>
                       </div>
                       <p className="text-sm font-medium text-neutral-900">
@@ -958,9 +1089,7 @@ export default function App() {
               )}
             </div>
           ) : (
-            /* VIEW: LUYỆN TẬP CHÍNH */
             <div className="space-y-4">
-              {/* Header điều khiển bài học */}
               <div className="bg-white rounded-3xl p-5 shadow-sm border border-white/80 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
@@ -971,8 +1100,6 @@ export default function App() {
                       </p>
                     )}
                   </div>
-
-                  {/* Nút đổi chiều dịch Hàn - Việt / Việt - Hàn */}
                   <button
                     onClick={() => setDirection((d) => (d === 'vi-ko' ? 'ko-vi' : 'vi-ko'))}
                     className="px-4 py-2 rounded-2xl bg-[#121212] text-white text-xs font-bold flex items-center gap-2 hover:opacity-90 transition"
@@ -982,7 +1109,6 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Chọn phần (Bài dịch 1 / 2 / 3) */}
                 <div className="flex flex-wrap gap-2">
                   {currentLesson.parts.map((part, idx) => (
                     <button
@@ -1009,30 +1135,23 @@ export default function App() {
                   ))}
                 </div>
 
-                {/* Chọn Giai đoạn 1 / Giai đoạn 2 */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-neutral-100">
                   <div className="flex gap-2">
                     <button
                       onClick={() => setStage('sentence')}
                       className={`px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition ${
-                        stage === 'sentence'
-                          ? 'bg-[#121212] text-white'
-                          : 'bg-[#F4F2FA] text-neutral-700 hover:bg-neutral-200'
+                        stage === 'sentence' ? 'bg-[#121212] text-white' : 'bg-[#F4F2FA] text-neutral-700'
                       }`}
                     >
-                      <BookOpen className="w-3.5 h-3.5" />
-                      Giai đoạn 1: Từng câu
+                      <BookOpen className="w-3.5 h-3.5" /> Giai đoạn 1: Từng câu
                     </button>
                     <button
                       onClick={() => setStage('paragraph')}
                       className={`px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition ${
-                        stage === 'paragraph'
-                          ? 'bg-[#121212] text-white'
-                          : 'bg-[#F4F2FA] text-neutral-700 hover:bg-neutral-200'
+                        stage === 'paragraph' ? 'bg-[#121212] text-white' : 'bg-[#F4F2FA] text-neutral-700'
                       }`}
                     >
-                      <FileText className="w-3.5 h-3.5" />
-                      Giai đoạn 2: Cả đoạn
+                      <FileText className="w-3.5 h-3.5" /> Giai đoạn 2: Cả đoạn
                     </button>
                   </div>
 
@@ -1052,15 +1171,13 @@ export default function App() {
                           practiceMode === 'audioOnly' ? 'bg-white shadow-sm text-black' : 'text-neutral-500'
                         }`}
                       >
-                        <Headphones className="w-3.5 h-3.5" />
-                        Chỉ Audio
+                        <Headphones className="w-3.5 h-3.5" /> Chỉ Audio
                       </button>
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* NỘI DUNG GIAI ĐOẠN 1: TỪNG CÂU */}
               {stage === 'sentence' ? (
                 <div className="bg-white rounded-3xl p-6 shadow-sm border border-white/80 space-y-5">
                   <div className="flex items-center justify-between">
@@ -1088,20 +1205,12 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Thanh phát Audio chuẩn trình duyệt */}
                   <div className="bg-[#F4F2FA] rounded-2xl p-4 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="text-xs font-bold text-neutral-700 flex items-center gap-1.5">
-                        <Play className="w-3.5 h-3.5" />
-                        Audio câu nguồn ({sourceLabel})
+                        <Play className="w-3.5 h-3.5" /> Audio câu nguồn ({sourceLabel})
                       </div>
                       <div className="flex items-center gap-3">
-                        <button
-                          onClick={() => speakBrowserTTS(sourceText, sourceLang)}
-                          className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#121212] text-white hover:opacity-90"
-                        >
-                          ▶ Đọc nhanh (Trình duyệt)
-                        </button>
                         <a
                           href={currentItem.audioUrl || getTTSUrl(sourceText, sourceLang)}
                           target="_blank"
@@ -1122,7 +1231,6 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Hiển thị câu nguồn (căn trái gọn gàng) */}
                   {practiceMode === 'text' || showAnswer ? (
                     <div className="p-4 rounded-2xl bg-[#FFE1EC]/60 border border-[#FBCFE8] text-left">
                       <div className="text-[11px] font-bold uppercase tracking-wider text-[#9D174D] mb-1">
@@ -1141,12 +1249,15 @@ export default function App() {
                     </div>
                   )}
 
-                  {/* Ô nhập đáp án (hiện ở chế độ Hiện chữ) */}
                   {practiceMode === 'text' && (
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
                         <label className="block text-xs font-bold text-neutral-600">
-                          Nhập bản dịch ({targetLabel}) — ấn <kbd className="px-1.5 py-0.5 rounded bg-neutral-200 text-neutral-800 text-[10px]">Enter</kbd> để chấm điểm
+                          Nhập bản dịch ({targetLabel}) — ấn{' '}
+                          <kbd className="px-1.5 py-0.5 rounded bg-neutral-200 text-neutral-800 text-[10px]">
+                            Enter
+                          </kbd>{' '}
+                          để chấm điểm
                         </label>
                         <button
                           type="button"
@@ -1185,13 +1296,12 @@ export default function App() {
                       )}
                       {checkResult === 'wrong' && (
                         <p className="mt-1.5 text-xs font-bold text-rose-600 flex items-center gap-1">
-                          <AlertCircle className="w-4 h-4" /> Chưa khớp hoàn toàn với đáp án mẫu (đã tự động thêm vào Cần ôn lại).
+                          <AlertCircle className="w-4 h-4" /> Chưa khớp hoàn toàn (đã thêm vào Cần ôn lại).
                         </p>
                       )}
                     </div>
                   )}
 
-                  {/* Khu vực ghi âm bằng Micro */}
                   <div className="space-y-2 p-3.5 rounded-2xl bg-[#F4F2FA]">
                     <div className="flex flex-wrap items-center gap-3">
                       {!isRecording ? (
@@ -1199,16 +1309,14 @@ export default function App() {
                           onClick={startRecording}
                           className="px-4 py-2 rounded-2xl bg-[#121212] text-white text-xs font-bold flex items-center gap-2 hover:opacity-90"
                         >
-                          <Mic className="w-4 h-4" />
-                          Ghi âm nói lại
+                          <Mic className="w-4 h-4" /> Ghi âm nói lại
                         </button>
                       ) : (
                         <button
                           onClick={stopRecording}
                           className="px-4 py-2 rounded-2xl bg-rose-600 text-white text-xs font-bold flex items-center gap-2 animate-pulse"
                         >
-                          <Square className="w-4 h-4" />
-                          Dừng ghi âm
+                          <Square className="w-4 h-4" /> Dừng ghi âm
                         </button>
                       )}
 
@@ -1218,7 +1326,6 @@ export default function App() {
                           <button
                             onClick={() => setAudioBlobUrl(null)}
                             className="p-2 rounded-xl bg-white text-neutral-500 hover:text-rose-600"
-                            title="Xóa bản ghi"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1233,7 +1340,6 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Nút xem đáp án mẫu */}
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <button
                       onClick={() => setShowAnswer((v) => !v)}
@@ -1261,7 +1367,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Đáp án mẫu + Nút Đúng / Chưa đúng */}
                   {showAnswer && (
                     <div
                       className={`p-4 rounded-2xl border space-y-3 ${
@@ -1319,13 +1424,12 @@ export default function App() {
                   )}
                 </div>
               ) : (
-                /* NỘI DUNG GIAI ĐOẠN 2: CẢ ĐOẠN (CHIA TỪNG Ô RIÊNG) */
                 <div className="bg-white rounded-3xl p-6 shadow-sm border border-white/80 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-neutral-100">
                     <div>
                       <h3 className="font-bold text-base">Dịch cả đoạn (chia theo từng câu)</h3>
                       <p className="text-xs text-neutral-500">
-                        Điền đáp án tương ứng với từng câu để dễ đối chiếu và đánh dấu tiến độ.
+                        Điền đáp án tương ứng với từng câu để dễ đối chiếu.
                       </p>
                     </div>
                     <button
