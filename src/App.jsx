@@ -1050,9 +1050,9 @@ const STUDY_SCHEDULE = [
   { date: '2026-12-29', label: '29/12', title: 'Tổng ôn & Ngày thi 🎯', desc: 'Xem lướt ghi chú từ vựng, giữ tinh thần tự tin!' }
 ];
 
-// Tạo URL Google Translate TTS qua API proxy trên Vercel
+// Tạo URL Google Translate TTS qua API proxy trên Vercel (không cắt câu để API tự ghép đủ)
 function getTTSUrl(text, lang) {
-  const safeText = (text || '').slice(0, 180);
+  const safeText = (text || '').trim();
   return `/api/tts?tl=${lang}&q=${encodeURIComponent(safeText)}`;
 }
 
