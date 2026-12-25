@@ -887,64 +887,125 @@ function generateRandomQuiz() {
     });
   });
 
+  // Danh sách từ vựng khó / chuyên ngành theo các bài 2 -> 12
+  const HARD_VOCAB_LIST = [
+    '비자 면제', '임시 체류', '입국허가서', '도착비자', '보증', '출입국 관리사무소', '여권', '유효기간',
+    '컨베이어 벨트', '수하물', '보상', '분실 신고', '자동 출입국 게이트', '지문', '임시 거주증', '왕복', '통행료', '계좌이체',
+    '역사 유적지', '편의시설', '자동 안내', '전시품', '관람 시간', '금연', '소수 민족',
+    '독립궁', '수공예품', '기념품', '환불', '탑승권',
+    '신검', '봉기', '가산', '오두막', '욕심',
+    '근로 허가증', '건강 검진', '혈압', '혈액 검사', '소변 검사', '처방전', '두드러기', '두통약', '해열제', '알레르기', '초음파', '심전도', '뇌전도',
+    '정체성', '시청자', '취향', '영감', '소재', '고백', '해돋이',
+    '영화제', '수상', '상영', '예능 효과', '협업', '공동 제작',
+    '수출입', '회계사', '경리', '전문 지식', '자격검사', '유능한', '분석적', '논리적', '예측 능력', '세금', '이사회', '면접위원회', '유창하게'
+  ];
+
+  // Danh sách ngữ pháp / biểu hiện từ 2 ảnh 교재 구성표 (Biên dịch & Phiên dịch)
+  const GRAMMAR_PATTERNS = [
+    { match: '경우', answer: '의 경우', label: '~의 경우 (đối với trường hợp)' },
+    { match: '요청하며', answer: '요청하며', label: 'A에게 B를 검토해 주기를 요청하다' },
+    { match: '것이 좋다', answer: '것이 좋다', label: '-는 것이 좋다 (nên...)' },
+    { match: '중 하나', answer: '중 하나이다', label: '~ 중 하나이다 (là một trong những...)' },
+    { match: '덕분에', answer: '덕분에', label: '-는 덕분에 (nhờ...)' },
+    { match: '수 없다', answer: '수 없다', label: '-을 수 없다 (không thể...)' },
+    { match: '관심이', answer: '관심이 있다', label: '~에 관심이 있다 (quan tâm đến...)' },
+    { match: '언급한다', answer: '언급한다', label: '~에 대해 언급하다 (đề cập đến...)' },
+    { match: '통해', answer: '통해', label: '~을 통해서 (thông qua...)' },
+    { match: '약속했습니다', answer: '약속했습니다', label: '~을 약속하다 (cam đoan / hứa...)' },
+    { match: '때', answer: '을 때', label: '-을 때 (khi...)' },
+    { match: '면서', answer: '면서', label: '-(으)면서 (vừa... vừa...)' },
+    { match: '후에', answer: '후에', label: '-은 후에 (sau khi...)' },
+    { match: '얼마나 걸리나요', answer: '얼마나 걸리나요', label: '(시간이) 얼마나 걸려요? (khoảng bao lâu?)' },
+    { match: '싶습니다', answer: '고 싶다', label: '-고 싶다 (muốn làm gì)' },
+    { match: '싶어요', answer: '고 싶다', label: '-고 싶다 (muốn làm gì)' },
+    { match: '바랍니다', answer: '길 바랍니다', label: '-을 바라다 (hi vọng...)' },
+    { match: '도전하고', answer: '도전하고', label: '~에 도전하다 (thử sức với...)' },
+    { match: '기여할 수', answer: '기여할 수', label: '~에 기여하다 (đóng góp vào...)' },
+    { match: '대표해', answer: '대표해', label: '~을 대신하다 / 대표하다 (thay mặt...)' },
+    { match: '주셔서 감사합니다', answer: '주셔서 감사합니다', label: '-어 주셔서 감사하다 (cảm ơn vì...)' }
+  ];
+
   const shuffled = shuffleArray(allItems);
-  const selectedTrans = shuffled.slice(0, 6);
-  const selectedInterp = shuffled.slice(6, 12);
+  const selectedInterp = shuffled.slice(0, 6);
+  const remaining = shuffled.slice(6);
 
-  // Phần Biên dịch: trộn 3 dạng (Dịch Việt-Hàn, Điền chỗ trống, Tìm lỗi dịch sai)
-  const translationQuestions = selectedTrans.map((item, idx) => {
-    const qType = idx % 3; // 0: dịch Việt-Hàn | 1: điền chỗ trống | 2: tìm lỗi sai
-    if (qType === 0) {
-      return {
-        ...item,
-        kind: 'translate',
-        promptLabel: 'Dịch Việt → Hàn',
-        question: item.vi,
-        answer: item.ko
-      };
+  // 2 câu Việt-Hàn + 2 câu Hàn-Việt
+  const transViKo = remaining.slice(0, 2);
+  const transKoVi = remaining.slice(2, 4);
+
+  // Tìm 1 câu có chứa từ vựng khó trong HARD_VOCAB_LIST
+  let vocabItem = null;
+  let vocabWord = '';
+  for (const cand of remaining.slice(4)) {
+    const found = HARD_VOCAB_LIST.find((w) => cand.ko.includes(w));
+    if (found) {
+      vocabItem = cand;
+      vocabWord = found;
+      break;
     }
-    if (qType === 1) {
-      const words = item.ko.split(/\s+/).filter(Boolean);
-      const blankIdx = words.length > 3 ? Math.floor(words.length / 2) : 0;
-      const blankWord = words[blankIdx] || '';
-      const maskedKo = words.map((w, i) => (i === blankIdx ? '________' : w)).join(' ');
-      return {
-        ...item,
-        kind: 'fillBlank',
-        promptLabel: 'Điền từ vựng / ngữ pháp vào chỗ trống',
-        question: maskedKo,
-        hintVi: item.vi,
-        answer: blankWord,
-        fullAnswer: item.ko
-      };
+  }
+  if (!vocabItem) {
+    vocabItem = remaining[4] || shuffled[0];
+    const ws = vocabItem.ko.split(/\s+/).filter((w) => w.length >= 2);
+    vocabWord = ws[Math.floor(ws.length / 2)] || ws[0] || '';
+  }
+
+  // Tìm 1 câu có chứa ngữ pháp trong 2 ảnh 교재 구성표
+  let grammarItem = null;
+  let grammarMatch = null;
+  for (const cand of remaining.slice(4)) {
+    if (cand.id === vocabItem.id) continue;
+    const found = GRAMMAR_PATTERNS.find((g) => cand.ko.includes(g.match));
+    if (found) {
+      grammarItem = cand;
+      grammarMatch = found;
+      break;
     }
-    // Dạng tìm lỗi dịch sai: cố tình đổi 1 từ khóa trong bản dịch tiếng Hàn
-    const koWords = item.ko.split(/\s+/).filter(Boolean);
-    const swapIdx = koWords.length > 2 ? Math.floor(koWords.length / 2) : 0;
-    const wrongPairs = {
-      '있습니다.': '없습니다.',
-      '합니다.': '하지 않습니다.',
-      '됩니다.': '안 됩니다.',
-      '아닙니다.': '맞습니다.',
-      '좋습니다.': '나쁩니다.',
-      '필요합니다.': '불필요합니다.'
-    };
-    const originalWord = koWords[swapIdx] || '';
-    const wrongWord = wrongPairs[originalWord] || (originalWord.endsWith('다.') ? '아닙니다.' : '반대');
-    const wrongKo = koWords.map((w, i) => (i === swapIdx ? wrongWord : w)).join(' ');
-    return {
+  }
+  if (!grammarItem) {
+    grammarItem = remaining[5] || shuffled[1];
+    const ws = grammarItem.ko.split(/\s+/).filter(Boolean);
+    const tail = ws[Math.max(0, ws.length - 1)] || '';
+    grammarMatch = { match: tail, answer: tail, label: 'Đuôi câu / ngữ pháp' };
+  }
+
+  // Phần Biên dịch: 6 câu (2 Việt-Hàn, 2 Hàn-Việt, 1 điền từ vựng khó, 1 điền ngữ pháp giáo trình)
+  const translationQuestions = [
+    ...transViKo.map((item) => ({
       ...item,
-      kind: 'findError',
-      promptLabel: 'Tìm lỗi dịch sai & sửa lại cho đúng',
-      question: wrongKo,
-      hintVi: item.vi,
-      errorWord: wrongWord,
-      correctWord: originalWord,
+      kind: 'translate-vi-ko',
+      promptLabel: 'Dịch Việt → Hàn',
+      question: item.vi,
       answer: item.ko
-    };
-  });
+    })),
+    ...transKoVi.map((item) => ({
+      ...item,
+      kind: 'translate-ko-vi',
+      promptLabel: 'Dịch Hàn → Việt',
+      question: item.ko,
+      answer: item.vi
+    })),
+    {
+      ...vocabItem,
+      kind: 'fillVocab',
+      promptLabel: 'Điền từ vựng khó vào chỗ trống',
+      question: vocabItem.ko.replace(vocabWord, '________'),
+      hintVi: vocabItem.vi,
+      answer: vocabWord,
+      fullAnswer: vocabItem.ko
+    },
+    {
+      ...grammarItem,
+      kind: 'fillGrammar',
+      promptLabel: 'Điền ngữ pháp vào chỗ trống',
+      question: grammarItem.ko.replace(grammarMatch.match, '________'),
+      hintVi: grammarItem.vi,
+      answer: grammarMatch.answer,
+      fullAnswer: grammarItem.ko
+    }
+  ];
 
-  // Phần Phiên dịch: chỉ đọc audio Hàn hoặc Việt ngẫu nhiên, phải nói lại -> ghi âm
+  // Phần Phiên dịch: giữ nguyên không đổi
   const interpretationQuestions = selectedInterp.map((item, idx) => {
     const isKoSource = idx % 2 === 0;
     return {
@@ -1509,16 +1570,18 @@ export default function App() {
                         </p>
 
                         <textarea
-                          rows={q.kind === 'fillBlank' ? 1 : 2}
+                          rows={q.kind === 'fillVocab' || q.kind === 'fillGrammar' ? 1 : 2}
                           value={quizAnswers[key] || ''}
                           onChange={(e) =>
                             setQuizAnswers((prev) => ({ ...prev, [key]: e.target.value }))
                           }
                           placeholder={
-                            q.kind === 'fillBlank'
-                              ? 'Nhập từ/ngữ pháp cần điền...'
-                              : q.kind === 'findError'
-                              ? 'Ghi từ bị sai và câu sửa đúng...'
+                            q.kind === 'fillVocab'
+                              ? 'Nhập từ vựng cần điền...'
+                              : q.kind === 'fillGrammar'
+                              ? 'Nhập ngữ pháp / đuôi câu cần điền...'
+                              : q.kind === 'translate-ko-vi'
+                              ? 'Nhập bản dịch tiếng Việt...'
                               : 'Nhập bản dịch tiếng Hàn...'
                           }
                           className="w-full rounded-2xl border border-neutral-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#121212]"
@@ -1537,9 +1600,9 @@ export default function App() {
 
                         {revealed && (
                           <div className="p-3.5 rounded-2xl bg-[#DCFCE7] border border-[#BBF7D0] text-sm text-[#14532D] space-y-1">
-                            {q.kind === 'findError' && (
-                              <div className="text-xs font-bold text-rose-700">
-                                Lỗi sai: &ldquo;{q.errorWord}&rdquo; → Sửa thành: &ldquo;{q.correctWord}&rdquo;
+                            {(q.kind === 'fillVocab' || q.kind === 'fillGrammar') && (
+                              <div className="text-xs font-bold text-[#166534]">
+                                Từ/ngữ pháp cần điền: &ldquo;{q.answer}&rdquo;
                               </div>
                             )}
                             <div className="font-semibold">Đáp án chuẩn: {q.fullAnswer || q.answer}</div>
