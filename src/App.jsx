@@ -234,352 +234,52 @@ const LESSONS_DATA = [
             ko: '아닙니다. 평안과 번영을 기원합니다.'
           }
         ]
-      }
-    ]
-  },
-  {
-    id: '4',
-    title: 'Bài 4: 관광 (Du lịch)',
-    type: 'Biên dịch',
-    parts: [
-      {
-        id: '4-1',
-        title: 'Bài dịch 1: Xe buýt du lịch 2 tầng ở Hà Nội',
-        isInterpretation: false,
-        items: [
-          {
-            vi: 'Xe buýt du lịch 2 tầng ở Hà Nội bắt đầu được vận hành từ năm 2018.',
-            ko: '하노이 2층 관광 버스는 2018년부터 운행을 시작하였다.'
-          },
-          {
-            vi: 'Thông qua loại hình xe buýt du lịch này, du khách có thể được ngắm nhìn toàn cảnh thủ đô từ trên tầng 2 của xe buýt và được ghé thăm nhiều danh thắng, di tích lịch sử nổi tiếng của Hà Nội.',
-            ko: '이러한 유형의 관광 버스를 통해 관광객은 버스 2층에서 수도 전망을 감상할 수 있고 하노이 역사 유적지와 명소를 방문할 수 있다.'
-          },
-          {
-            vi: 'Những địa danh có thể thăm quan bằng xe buýt gồm có Bảo tàng lịch sử, Hoàng thành Thăng Long, Lăng Chủ tịch Hồ Chí Minh, Văn Miếu Quốc Tử Giám, nhà tù Hỏa Lò, Nhà hát Lớn ...',
-            ko: '버스를 타고 방문할 수 있는 유적은 역사 박물관, 탕롱 황성, 호찌민 주석 영묘, 문묘 국자감, 호아로 수용소, 오페라 하우스 등이 포함되어 있다.'
-          },
-          {
-            vi: 'Xe buýt du lịch 2 tầng được trang bị nhiều tiện ích đa dạng. Thuyết minh tự động đa ngôn ngữ gồm: Anh, Pháp, Nga, Trung Quốc, Nhật, Hàn... nên rất thuận lợi cho du khách người nước ngoài.',
-            ko: '하노이 2층 관광버스에는 다양한 장비와 편의시설이 있다. 먼저 영어, 프랑스어, 러시아어, 중국어, 일본어, 한국어를 포함한 자동 안내가 있어 외국인 여행객이 매우 편리하게 이용할 수 있다.'
-          },
-          {
-            vi: 'Trước mỗi điểm đến, hệ thống âm thanh sẽ thuyết minh, giới thiệu về điểm du lịch đó để hành khách có thêm thông tin.',
-            ko: '이 음성 설명 기능을 통해 여행객은 목적지에 도착하기 전에 여행지에 대한 많은 정보를 얻을 수 있다.'
-          },
-          {
-            vi: 'Khách đi xe buýt du lịch 2 tầng sẽ được sử dụng wifi miễn phí, được tặng nước uống.... Xe không có mái che ở tầng 2. Nếu muốn được ngồi trên tầng 2 ngắm cảnh thành phố vào mùa hè thì bạn nên đi lúc sáng sớm hoặc chiều muộn.',
-            ko: '여행객들은 또한 무료로 와이파이를 이용할 수 있으며 생수도 무료로 제공된다. 버스 2층은 차양이 없기 때문에, 여름에 버스 2층에서 앉아서 도시의 풍경을 감상하고 싶다면 이른 아침이나 늦은 오후에 타는 것이 좋다.'
-          },
-          {
-            vi: 'Xe xuất phát và kết thúc tại khu vực quanh hồ Hoàn Kiếm và cứ 30 phút lại có một chuyến. Du khách có thể bắt đầu hành trình vào bất cứ thời gian nào từ 9h sáng đến 17h chiều.',
-            ko: '버스의 출발지와 종착지는 모두 호안끼엠 호수 근처에 있으며 30분 간격으로 운행된다. 관광객들은 오전 9시부터 오후 5시까지 언제든지 여정을 시작할 수 있다.'
-          },
-          {
-            vi: 'Giá xe buýt được chia thành 4 loại tất cả. Tùy theo thời gian sử dụng mà giá sẽ khác nhau.',
-            ko: '버스표는 총 4가지로 구분되는데 이용 시간에 따라 버스표가 달라질 수 있다.'
-          },
-          {
-            vi: 'Trong trường hợp mua vé loại 24 giờ hoặc 48 giờ thì được đi miễn phí xe buýt sân bay và xe buýt Night tour. Có thể đặt vé online hoặc mua tại quầy vé ở gần hồ Hoàn Kiếm rất dễ dàng và tiện lợi.',
-            ko: '24시간 또는 48시간 버스표를 구매할 경우 공항 버스와 나이트 투어/야간 관광 버스를 무료로 이용할 수 있다. 버스표는 온라인으로도 예매할 수 있고, 호안끼엠 근처 있는 매표소에서도 쉽고 편리하게 구매할 수도 있다.'
-          }
-        ]
       },
       {
-        id: '4-2',
-        title: 'Bài dịch 2: Hướng dẫn tham quan Bảo tàng Dân tộc học',
-        isInterpretation: false,
-        note: '영업시간: giờ kinh doanh | 근무 시간: giờ làm việc | 관람 시간: giờ tham quan',
-        items: [
-          { vi: 'Hướng dẫn thăm quan Bảo tàng Dân tộc học', ko: '민족학 박물관 안내' },
-          { vi: 'Địa điểm: Số 1, đường Nguyễn Văn Huyên, quận Cầu Giấy, Hà Nội', ko: '위치: 1, 응우옌 반 후옌 길, 꺼우 저이 군, 하노이' },
-          { vi: 'Mở cửa: 8h30 ~ 17h30 / Thứ năm, thứ bảy và chủ nhật hàng tuần', ko: '관람 시간: 08:30 ~ 17:30 매주 목요일, 토요일, 일요일' },
-          { vi: 'Giá vé: 40.000 đồng/người/lượt', ko: '입장표 / 입장권: 40.000 동 / 1인 / 1회' },
-          {
-            vi: 'Giảm giá: Sinh viên: 20.000 đồng/người/lượt; Học sinh: 10.000 đồng/người/lượt; Người cao tuổi, người khuyết tật: giảm 50%; Người dân tộc thiểu số: 50%',
-            ko: '할인: 대학(원)생: 20,000동 / 1인 / 1회; 학생: 10,000동 / 1인 / 1회; 고령자, 장애인: 50% 할인; 소수 민족: 50% 할인'
-          },
-          {
-            vi: 'Miễn phí: Trẻ em dưới 6 tuổi; Người khuyết tật nặng đặc biệt; Người có thẻ nhà báo',
-            ko: '무료: 6세 미만; 특별 중증 장애를 가진 사람; 언론인 카드 소유자 / 소지자'
-          },
-          {
-            vi: 'Phí thuyết minh: Trong nhà tiếng Việt: 50.000đ; Ngoài trời tiếng Việt: 50.000đ; Toàn bộ Bảo tàng tiếng Việt: 100.000đ; Trong nhà tiếng Anh/Pháp: 100.000đ',
-            ko: '해설료: 베트남어 실내 해설: 50,000동; 베트남어 실외 해설: 50,000동; 베트남어 박물관 전체 해설: 100,000동; 영어/프랑스어 실내 해설: 100,000동'
-          },
-          { vi: 'Không mang theo các chất cấm nguy hiểm.', ko: '위험한 금지 물품을 휴대하지 마십시오.' },
-          { vi: 'Để hành lý tư trang đúng nơi quy định.', ko: '정해진 장소에 개인 물건을 보관하십시오.' },
-          { vi: 'Giữ vệ sinh chung, bỏ rác đúng nơi quy định.', ko: '공공위생을 지키고 정해진 곳에 쓰레기를 버리십시오.' },
-          { vi: 'Không mang đồ ăn, thức uống vào bảo tàng.', ko: '박물관 안에 음식이나 음료는 반입하지 마십시오.' },
-          { vi: 'Không hút thuốc lá.', ko: '담배를 피우지 마십시오. / 금연입니다.' },
-          { vi: 'Không cầm, sờ, ngồi lên hiện vật, di chuyển hiện vật.', ko: '전시품을 잡거나 만지거나 전시품 위에 앉거나 전시품을 이동하는 것은 금지합니다.' },
-          { vi: 'Không mang súc vật vào bảo tàng.', ko: '동물을 데려오지 마십시오.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: '5',
-    title: 'Bài 5: 관광 안내 (Hướng dẫn du lịch)',
-    type: 'Phiên dịch',
-    parts: [
-      {
-        id: '5-1',
-        title: 'Phiên dịch 1: Tham quan Dinh Độc lập',
+        id: '3-3',
+        title: 'Phiên dịch 3: Lưu ý dịch vụ xe đưa đón',
         isInterpretation: true,
+        note: '~ 빌다 / ~ 기원하다 / ~ 바라다: chúc, cầu mong | 염려하다: lo lắng | ~ 산하: trực thuộc',
         items: [
           {
-            vi: 'Chào mừng anh đến thăm quan Dinh Độc lập. Trước tiên, tôi xin được giới thiệu đây là di tích lịch sử quốc gia đặc biệt của Việt Nam đấy ạ.',
-            ko: '독립궁에 오신 것을 환영합니다. 우선, 베트남의 특별한 역사 유적지를 소개하겠습니다.'
+            vi: 'Bảng giá thuê xe ô tô từ Nội Bài đi Hà Nội và các tỉnh',
+            ko: '① 노이바이에서 하노이 및 다른 지역까지의 렌터카 비용'
           },
           {
-            vi: 'Vâng. Dinh Độc lập được xây dựng từ khi nào hả chị?',
-            ko: '네, 독립궁은 언제 지어졌나요?'
+            vi: 'Loại xe | Nội Bài - Hà Nội | Đi ngoại tỉnh 1 chiều | City tour',
+            ko: '② 차량 종류 | ③ 노이바이 - 하노이 | ④ 시외 편도 | ⑤ 시내투어'
           },
           {
-            vi: 'Dinh thự được bắt đầu xây dựng từ năm 1868 và hoàn tất vào năm 1871. Lúc đầu có tên là Dinh Norodom.',
-            ko: '이 궁은 1868년에 짓기 시작하고(건설을 시작해서) 1871년에 완성/완공되었습니다. 원래 이름은 노로돔궁전이었습니다.'
+            vi: 'Xe 5 chỗ: Nội Bài - Hà Nội 230.000đ | Đi ngoại tỉnh 1 chiều 9.000đ/km | City tour 150.000đ/giờ',
+            ko: '5인승: 노이바이 - 하노이 230.000동 | 시외 편도 9.000동/km | 시내투어 150.000동/시'
           },
           {
-            vi: 'Ồ, tên dinh thự bằng tiếng Pháp à chị?',
-            ko: '와, 이 궁 이름이 프랑스어였나요?'
+            vi: 'Xe 7 chỗ: Nội Bài - Hà Nội 300.000đ | Đi ngoại tỉnh 1 chiều 10.000đ/km | City tour 180.000đ/giờ',
+            ko: '7인승: 노이바이 - 하노이 300.000동 | 시외 편도 10.000동/km | 시내투어 180.000동/시'
           },
           {
-            vi: 'Đúng thế ạ. Vì chính quyền Pháp đã thiết kế và xây dựng. Nó vừa là nơi ở vừa là nơi làm việc của toàn quyền Đông Dương cho tới năm 1945.',
-            ko: '그렇습니다. 프랑스 정부가 설계하고 건설했기 때문입니다. 이곳은 1945년까지 인도차이나 총독 거주지이면서 근무지였습니다.'
+            vi: 'Xe 16 chỗ: Nội Bài - Hà Nội 450.000đ | Đi ngoại tỉnh 1 chiều 11.000đ/km | City tour 230.000đ/giờ',
+            ko: '16인승: 노이바이 - 하노이 450.000동 | 시외 편도 11.000동/km | 시내투어 230.000동/시'
           },
           {
-            vi: 'Thì ra là vậy. Thế nó được đổi tên thành Dinh Độc lập từ khi nào ạ?',
-            ko: '그렇군요. 그렇다면 독립궁은 언제 이름이 바뀌었나요?'
+            vi: 'Nếu đi khứ hồi sẽ được giảm giá.',
+            ko: '왕복으로 가면 할인이 됩니다.'
           },
           {
-            vi: 'Từ năm 1954, khi đại diện chính phủ Pháp bàn giao Dinh Norodom lại cho đại diện chính quyền Sài Gòn là Thủ tướng Ngô Đình Diệm.',
-            ko: '1954년 프랑스 정부 대표가 노로돔궁을 사이공 정부 대표인 NDD(응오 딘 지엠) 총리에게 넘겼을 때입니다.'
+            vi: 'Giá trên chưa bao gồm phí cầu đường và VAT 10%.',
+            ko: '위 가격에는 도로 통행료와 10% VAT가 포함되어 있지 않습니다.'
           },
           {
-            vi: 'Vậy thiết kế ban đầu có giống như bây giờ không ạ?',
-            ko: '그럼 원래 디자인이 지금과 같았나요?'
+            vi: 'Nếu phát sinh thời gian chờ đợi sẽ bị tính thêm phí.',
+            ko: '대기시간이 있을 경우 추가 요금이 발생합니다.'
           },
           {
-            vi: 'Khác chứ ạ. Dinh Norodom bị ném bom nên Ngô Đình Diệm đã cho xây dựng mới hoàn toàn ạ.',
-            ko: '다릅니다. 노로돔궁은 폭격을 당했기 때문에 NDD는 완전히 새로운 궁을 건설해야 했습니다.'
+            vi: 'Có thể thanh toán bằng tiền mặt hoặc chuyển khoản.',
+            ko: '결제는 현금 또는 계좌이체 가능합니다.'
           },
           {
-            vi: 'Ngô Đình Diệm là người thiết kế Dinh Độc lập à?',
-            ko: 'NDD이 독립궁의 설계자인가요?'
-          },
-          {
-            vi: 'Không ạ. Dinh Độc lập hiện nay là do kiến trúc sư Ngô Viết Thụ thiết kế. Nó được khởi công xây dựng năm 1962 và khánh thành vào năm 1966.',
-            ko: '아닙니다. 현재의 독립궁은 건축가 NVT(응오 비엣 투)가 설계했습니다. 이 궁은 1962년에 건설을 시작해서 1966년에 완공되었습니다.'
-          },
-          {
-            vi: 'Vâng, xin cảm ơn sự giới thiệu thú vị của chị ạ.',
-            ko: '네, 흥미롭게 설명해 주셔서 감사합니다.'
-          }
-        ]
-      },
-      {
-        id: '5-2',
-        title: 'Phiên dịch 2: Mua đồ lưu niệm',
-        isInterpretation: true,
-        items: [
-          {
-            vi: 'Chào anh. Anh cần gì ạ?',
-            ko: '안녕하세요. 뭐가 필요하세요?'
-          },
-          {
-            vi: 'Chào chị. Tôi muốn mua đồ lưu niệm tặng bạn bè của mình nhân dịp sang Việt Nam công tác.',
-            ko: '안녕하세요, 베트남에 출장 온 김에 제 친구에게 줄 기념품을 사고 싶어요.'
-          },
-          {
-            vi: 'Dạ. Cửa hàng chúng tôi có bán đa dạng các mặt hàng truyền thống. Anh có yêu cầu gì đặc biệt không ạ?',
-            ko: '네, 저희 가게에서는 다양한 전통 상품/기념품을 판매하고 있습니다. 특별한 요청이 있나요? / 특별히 찾는 게 있으신가요?'
-          },
-          {
-            vi: 'Tôi định mua đồ nhỏ gọn và có thể dùng được chứ không phải đồ trưng bày.',
-            ko: '저는 장식품 말고 작고 실용적인 상품을 구매하려고 해요.'
-          },
-          {
-            vi: 'Tôi thấy khách hàng Hàn Quốc thường mua đồ thủ công mỹ nghệ, khăn lụa, ví thổ cẩm...',
-            ko: '한국 고객들은 주로 수공예품, 실크 스카프, 전통 공예 지갑을 삽니다.'
-          },
-          {
-            vi: 'Thế chị cho tôi xem khăn lụa và cốc gốm sứ nhé.',
-            ko: '그럼 실크 스카프와 도자기 컵을 보여 주세요.'
-          },
-          {
-            vi: 'Đây ạ. Lụa tơ tằm của Việt Nam rất nổi tiếng đấy ạ. Giá cả cũng hợp lý, anh có thể mua vài chiếc tặng cho mẹ, chị em gái, bạn gái hay đồng nghiệp nữ.',
-            ko: '여기 있습니다. 베트남 실크는 정말 유명합니다. 가격 또한 합리적이어서 몇 개 사서 어머니, 누나, 여동생, 여자 친구 또는 여자 동료에게 선물하면 좋겠습니다.'
-          },
-          {
-            vi: 'Khăn quàng cổ lụa tơ tằm đẹp thật ạ. Chị chọn giúp tôi 5 chiếc nhé.',
-            ko: '실크 스카프가 정말 아름답네요. 5개 골라 주세요.'
-          },
-          {
-            vi: 'Vâng, vậy anh có lấy cốc gốm sứ nữa không ạ? Cốc gốm sứ có nhiều kiểu dáng và họa tiết khác nhau.',
-            ko: '네, 도자기 컵도 구매하시겠어요? 도자기 컵은 모양과 무늬가 다양합니다.'
-          },
-          {
-            vi: 'Cho tôi xem loại cốc dùng để uống trà, có tay cầm. Tôi thích màu sắc và hoa văn nhã nhặn.',
-            ko: '손잡이가 있고 차를 마실 수 있는 컵을 보여 주세요. 우아한 색과 무늬를 좋아해요.'
-          },
-          {
-            vi: 'Vậy anh có thể xem loại màu xanh nhạt hoặc màu trắng này. Họa tiết được vẽ tay nên rất độc đáo ạ.',
-            ko: '그럼 이 연한 녹색과 하얀색을 보여 드릴게요. 무늬를 손으로 그려서 아주 독특하기도 해요.'
-          },
-          {
-            vi: 'Nếu vậy thì tôi lấy 3 chiếc màu xanh nhạt với các họa tiết khác nhau nhé.',
-            ko: '그러면 무늬가 다른 연한 녹색으로 3개 살게요/ 구매할게요.'
-          }
-        ]
-      },
-      {
-        id: '5-3',
-        title: 'Bài dịch 3: Quảng cáo City Tour TP.HCM',
-        isInterpretation: false,
-        items: [
-          { vi: 'Quảng cáo xe buýt City tour Thành phố Hồ Chí Minh', ko: '① 호찌민 시티투어 버스 광고' },
-          { vi: 'Giờ khởi hành: Xe buýt khởi hành liên tục 30 phút/chuyến từ 09h00 - 21h00', ko: '② 출발 시간: 버스는 09:00 ~ 21:00 사이에 30분 간격으로 출발합니다.' },
-          { vi: 'Lộ trình: 60 phút/vòng. Đi qua các địa điểm nổi tiếng của thành phố như Nhà thờ Đức Bà, chợ Bến Thành, Dinh Độc lập, phố đi bộ Nguyễn Huệ...', ko: '③ 코스: 왕복 60분. 득 바 성당, 벤 타잉 시장, 독립궁, 응우옌 후에 도보 거리 등 도시의 명소를 따라 이동합니다.' },
-          { vi: 'Điểm đón: 9h00 - 16h00: Bưu điện thành phố / 16h00 - 21h00: Số 92-96 Đường Nguyễn Huệ', ko: '④ 승차 장소: 9:00 ~ 16:00 시내(중앙) 우체국 / 16:00 ~ 21:00 응우옌 후에 도보 거리 92-96(호)' },
-          { vi: 'Giá vé: 149.000 VNĐ/vé', ko: '⑤ 탑승권 가격: 149.000 VND/탑승권' },
-          { vi: 'Được đi xe buýt 2 tầng, được sử dụng wifi miễn phí', ko: '2층 버스 탑승, 와이파이는 무료로 사용할 수 있습니다.' },
-          { vi: 'Được nghe thuyết minh tự động bằng tiếng Anh, Pháp, Trung, Hàn, Nhật...', ko: '영어, 프랑스어, 중국어, 한국어, 일본어 등으로 자동 안내를 들을 수 있습니다.' },
-          { vi: 'Trẻ em dưới 2 tuổi được miễn phí', ko: '2세 미만은 무료입니다.' },
-          { vi: 'Trẻ em dưới 12 tuổi luôn phải đi cùng người lớn', ko: '12세 미만 아동은 반드시 성인과 동행해야 합니다.' },
-          { vi: 'Vé đã mua không được hoàn hủy', ko: '구매한 탑승권은 환불이 불가능합니다.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: '6',
-    title: 'Bài 6: 옛날이야기 (Truyện cổ tích)',
-    type: 'Biên dịch',
-    parts: [
-      {
-        id: '6-1',
-        title: 'Bài dịch 1: Sự tích Hồ Gươm (호그엄 전설)',
-        isInterpretation: false,
-        items: [
-          {
-            vi: 'Hồ Gươm nằm ở trung tâm của thủ đô Hà Nội.',
-            ko: '호그엄은 하노이 수도의 중심에 있다.'
-          },
-          {
-            vi: 'Hồ Gươm không chỉ nổi tiếng là địa điểm du lịch hấp dẫn mà còn mang ý nghĩa lịch sử và văn hóa.',
-            ko: '호그엄은 매력적인 관광지로 유명할 뿐만 아니라 역사, 문화적 의미가 있다.'
-          },
-          {
-            vi: 'Người Việt Nam không ai là không biết tới sự tích về Hồ Gươm.',
-            ko: '베트남 사람이라면 호그엄 전설을 모르는 사람이 없다. (호그엄 전설을 모르는 베트남 사람이 없다.)'
-          },
-          {
-            vi: 'Sự tích Hồ Gươm ca ngợi chiến thắng của cuộc khởi nghĩa Lam Sơn và giải thích nguồn gốc tên gọi của Hồ Gươm ngày nay.',
-            ko: '호그엄 전설은 람선 봉기의 승리를 칭송하며 오늘날 호그엄이라는 이름의 유래를 설명하고 있다.'
-          },
-          {
-            vi: 'Truyện kể rằng vào thời giặc Minh xâm lược Việt Nam, đời sống của nhân dân vô cùng khó khăn, vất vả.',
-            ko: '이 전설에서는 명나라가 베트남을 침략했을 때 백성의 삶은 매우 힘들고 어려웠다고 한다.'
-          },
-          {
-            vi: 'Nhiều cuộc khởi nghĩa đã nổ ra nhằm chống lại kẻ thù, trong đó có khởi nghĩa Lam Sơn.',
-            ko: '그래서 적에 대항하기 위해 많은 봉기가 일어나는데 그중에 람선 봉기가 있었다.'
-          },
-          {
-            vi: 'Người đứng đầu cuộc khởi nghĩa này là Lê Lợi.',
-            ko: '이 봉기의 지도자는 레러이였다.'
-          },
-          {
-            vi: 'Nhờ nhận được gươm thần mà ông đã lãnh đạo khởi nghĩa Lam Sơn đánh thắng quân Minh.',
-            ko: '신검을 받은 덕분에 람선 봉기를 지도하여 명나라 군을 물리쳤다.'
-          },
-          {
-            vi: 'Sau khi giành được thắng lợi, Lê Lợi lên làm vua để trị vì và thống nhất đất nước.',
-            ko: '승리를 거둔 후에 레러이는 나라를 다스리고 통일시키기 위해 왕이 되었다.'
-          },
-          {
-            vi: 'Một hôm, vua Lê Lợi đang ngồi trên thuyền ngắm cảnh hồ Tả Vọng trước kinh thành thì thấy rùa vàng hiện lên.',
-            ko: '어느 날, 레러이 왕이 배 위에 앉아 성채(궁전) 앞 따봉 호수 풍경을 구경하고 있을 때 황금 거북이가 나타났다.'
-          },
-          {
-            vi: 'Rùa cất tiếng nói yêu cầu nhà vua trả lại gươm thần do Đức Long Quân đã cho mượn để đánh giặc.',
-            ko: '거북이는 왕에게 득롱꾸언 왕이 적을 물리치기 위해 빌려준 신검을 돌려달라고 이야기했다.'
-          },
-          {
-            vi: 'Lê Lợi nghe xong bèn tháo thanh gươm đeo bên người ra, hai tay dâng trả lại.',
-            ko: '레러이는 그 말을 듣고 몸에 찬 검을 빼서 두 손으로 돌려주었다.'
-          },
-          {
-            vi: 'Thanh gươm bay ra khỏi tay nhà vua, sang miệng rùa vàng.',
-            ko: '검은 왕의 손을 떠나 황금 거북이 입으로 날아갔다.'
-          },
-          {
-            vi: 'Rùa vàng ngậm lấy, lặn xuống hồ biến mất.',
-            ko: '황금 거북이는 그것을 물고 호수 속으로 사라졌다.'
-          },
-          {
-            vi: 'Từ đó hồ Tả Vọng có tên là Hồ Gươm, hay còn gọi là hồ Hoàn Kiếm.',
-            ko: '그때부터 따봉 호수는 호안 끼엠 호수라고도 부르는 호그엄 호수라는 이름을 갖게 되었다.'
-          }
-        ]
-      },
-      {
-        id: '6-2',
-        title: 'Bài dịch 2: Truyện Cây khế',
-        isInterpretation: false,
-        items: [
-          {
-            vi: 'Ngày xưa, trong một gia đình nọ có hai anh em.',
-            ko: '옛날 어느 집에 형제가 있었습니다.'
-          },
-          {
-            vi: 'Người anh thì tham lam còn người em thì hiền lành.',
-            ko: '형은 욕심이 많고 동생은 착했습니다.'
-          },
-          {
-            vi: 'Sau khi cha mẹ qua đời, người anh chiếm hết gia sản, chỉ cho người em một túp lều và một cây khế.',
-            ko: '부모님이 돌아가신 후에 형은 모든 가산을 차지했고 동생에게는 단지 오두막과 케나무만을 주었습니다.'
-          },
-          {
-            vi: 'Người em chăm chỉ chăm sóc cây khế.',
-            ko: '동생은 케나무를 정성껏 돌봤습니다.'
-          },
-          {
-            vi: 'Cây khế ra quả nhiều nên chim đến ăn.',
-            ko: '케나무가 열매를 많이 맺어서 새들이 그 열매를 먹으러 왔습니다.'
-          },
-          {
-            vi: 'Người em thấy thế liền than thở với chim và được chim hứa sẽ trả ơn.',
-            ko: '이를 본 동생은 새에게 한탄했고 새가 은혜 갚겠다고 약속했습니다.'
-          },
-          {
-            vi: 'Chim đưa người em ra đảo lấy vàng.',
-            ko: '새는 동생을 섬으로 데려가서 금을 얻을 수 있게 했습니다.'
-          },
-          {
-            vi: 'Nhờ đó người em trở nên giàu có.',
-            ko: '그 덕분에 동생은 부자가 되었습니다.'
-          },
-          {
-            vi: 'Người anh thấy vậy, bèn đổi gia sản của mình lấy cây khế của người em.',
-            ko: '이를 본 형은 자기 가산을 동생의 케나무와 바꿨습니다.'
-          },
-          {
-            vi: 'Người anh cũng bắt chước người em, than thở với chim để chim chở ra đảo lấy vàng.',
-            ko: '그리고 형도 동생 흉내를 내며 금을 얻을 수 있게 새에게 섬에 데려가 달라고 한탄했습니다.'
-          },
-          {
-            vi: 'Nhưng vì tham lam, người anh đã may túi to gấp 4 lần lời chim dặn rồi bỏ vàng vào đó.',
-            ko: '하지만 욕심 때문에 형은 새가 말한 것보다 4배나 큰 주머니를 만들어서 거기에 금을 넣었습니다.'
-          },
-          {
-            vi: 'Không chỉ có thế, anh ta còn bỏ thêm vàng vào túi áo của mình khiến chim không chở nổi vì quá nặng.',
-            ko: '뿐만 아니라 자기 옷 주머니에도 금을 넣어서 너무 무거워서 새가 운반할 수 없게 만들었습니다.'
-          },
-          {
-            vi: 'Kết cục chim đã đánh rơi anh ta xuống biển.',
-            ko: '결국, 새는 형을 바다에 빠뜨리고 말았습니다.'
+            vi: 'Tổng đài 24/7: 02.1234.5678',
+            ko: '연중무휴 콜센터: 02.1234.5678'
           }
         ]
       }
@@ -1034,6 +734,110 @@ const LESSONS_DATA = [
             ko: '저는 할 수 있다고 생각합니다. 긴장감이 있는 일에 도전하고 싶습니다. 제가 더 많은 경험을 얻는 데 도움이 되기 때문입니다.'
           }
         ]
+      },
+      {
+        id: '12-2',
+        title: 'Phiên dịch 2: Phỏng vấn kế toán Nguyễn Chi Mai',
+        isInterpretation: true,
+        note: '유능(có năng lực) >< 무능(vô năng) | 무슨: cái nào (kể tên) | 어떤: như thế nào (mô tả)',
+        items: [
+          {
+            vi: 'Mời chị giới thiệu bản thân và kinh nghiệm làm việc?',
+            ko: '자기소개와 업무 경험을 말씀해 주시겠습니까?'
+          },
+          {
+            vi: 'Tôi tên là Nguyễn Chi Mai, 26 tuổi. Tôi đã có kinh nghiệm 3 năm làm việc ở vị trí kế toán ở 1 công ty thương mại của Việt Nam.',
+            ko: '저는 NCM이고 26살입니다. 저는 베트남 무역 회사의 회계사로 3년 동안 일한 경험이 있습니다.'
+          },
+          {
+            vi: 'Bài thi năng lực vừa rồi chị đã làm rất tốt. Theo chị, ba kĩ năng của một kế toán giỏi là gì?',
+            ko: '지난 자격검사에서 아주 잘하셨던데요. CM씨는 유능한 회계사에게 필요한 3가지 능력이 뭐라고 생각합니까?'
+          },
+          {
+            vi: 'Tôi nghĩ rằng một kế toán giỏi cần có kĩ năng tính toán chi tiết và cẩn thận, kĩ năng phân tích và tư duy logic tốt, kĩ năng dự báo tốt.',
+            ko: '저는 훌륭한 회계사에게는 세심하고 꼼꼼한 계산 능력, 분석적이고 논리적인 사고 능력, 적절한 예측 능력이 필요하다고 생각합니다.'
+          },
+          {
+            vi: 'Chị có đủ các kĩ năng đó không?',
+            ko: 'CM씨는 그 능력을 가지고 있습니까?'
+          },
+          {
+            vi: 'Tôi đã có nhiều kinh nghiệm trong lĩnh vực kế toán. Tôi luôn hoàn thành tốt công việc được giao. Công ty cũ của tôi cũng đánh giá tốt các kĩ năng của tôi.',
+            ko: '저는 회계 분야에서 경험이 많습니다. 그리고 항상 주어진 일을 잘 해냈습니다. 이전 회사에서도 제 능력을 높이 평가해 주었습니다.'
+          },
+          {
+            vi: 'Chị thường sử dụng các phần mềm kế toán nào?',
+            ko: 'CM씨가 주로 쓰는 회계 소프트웨어는 무엇입니까?'
+          },
+          {
+            vi: 'Tôi thành thạo excel và có kinh nghiệm sử dụng hệ thống kế toán trực tuyến và quản trị doanh nghiệp.',
+            ko: '저는 엑셀에 능숙하고 온라인 회계 및 경영 관리 시스템을 사용한 경험이 있습니다.'
+          },
+          {
+            vi: 'Theo chị, công việc kế toán có những khó khăn nào?',
+            ko: 'CM씨는 회계 업무에서 어려운 것이 무엇이라고 생각하십니까?'
+          },
+          {
+            vi: 'Cũng nhiều khó khăn ạ. Ví dụ ở Việt Nam, các quy định về thuế và kế toán hiện vẫn đang sửa đổi bổ sung nên luôn phải cập nhật quy định mới.',
+            ko: '어려움이 많습니다. 예를 들어 베트남에서는 세금 및 회계 규정이 계속 수정, 보완되고 있어서 항상 새로운 규정을 업데이트해야 합니다.'
+          },
+          {
+            vi: 'Nếu trúng tuyển, chị nghĩ sẽ đóng góp như thế nào cho công ty?',
+            ko: '합격하게 되면 CM씨는 회사에 어떤 기여를 할 수 있습니까?'
+          },
+          {
+            vi: 'Với kinh nghiệm của mình, tôi nghĩ sẽ đóng góp được vào sự phát triển của công ty tại thị trường Việt Nam.',
+            ko: '제 경험으로 베트남 시장에서 회사의 발전에 기여할 수 있다고 생각합니다.'
+          }
+        ]
+      },
+      {
+        id: '12-3',
+        title: 'Phiên dịch 3: Thư cảm ơn sau phỏng vấn',
+        isInterpretation: true,
+        note: '수신: nơi nhận (받는 분) | 발신: nơi gửi',
+        items: [
+          {
+            vi: 'Kính gửi: Ban lãnh đạo công ty thương mại Sejong',
+            ko: '받는 분: 세종무역회사 이사회'
+          },
+          {
+            vi: 'Đồng kính gửi: Hội đồng phỏng vấn tuyển dụng',
+            ko: '참조: 채용 면접위원회'
+          },
+          {
+            vi: 'Lời đầu tiên, cho tôi gửi lời chào và lời cảm ơn đến quý công ty vì đã cho tôi cơ hội được phỏng vấn.',
+            ko: '우선/먼저 면접 기회를 주신 귀사에 감사의 말씀을 드립니다.'
+          },
+          {
+            vi: 'Qua buổi phỏng vấn này, tôi đã được hiểu hơn về công ty và vị trí tuyển dụng.',
+            ko: '이번 면접을 통해 회사와 (채용) 업무에 대해 더 많이 알게 되었습니다.'
+          },
+          {
+            vi: 'Tôi rất vui vì có dịp tham quan văn phòng và được quan sát hình ảnh làm việc chăm chỉ của các nhân viên trong công ty.',
+            ko: '사무실을 방문하여 회사에서 일하는 직원들이 열심히 일하는 모습을 관찰할 수 있는 기회를 갖게 되어 매우 기쁩니다.'
+          },
+          {
+            vi: 'Tôi cảm thấy rất yêu thích bầu không khí làm việc đó.',
+            ko: '저는 그 일하는 분위기가 매우 좋았습니다.'
+          },
+          {
+            vi: 'Vì thế, tôi rất mong muốn được trở thành một thành viên của công ty.',
+            ko: '그래서 저는 진심으로 회사의 일원이 되고 싶습니다.'
+          },
+          {
+            vi: 'Một lần nữa, xin cảm ơn quý công ty đã cho tôi cơ hội trải nghiệm tuyệt vời tại buổi phỏng vấn.',
+            ko: '면접에서 좋은 경험을 할 수 있는 기회를 주셔서 다시 한번 감사드립니다.'
+          },
+          {
+            vi: 'Xin cảm ơn và chúc quý vị sức khỏe, hạnh phúc và thành công.',
+            ko: '감사합니다. 여러분의 건강, 행복, 성공을 기원합니다.'
+          },
+          {
+            vi: 'Ứng viên: Nguyễn Chi Mai',
+            ko: '지원자: 응우옌 찌 마이'
+          }
+        ]
       }
     ]
   }
@@ -1054,6 +858,105 @@ const STUDY_SCHEDULE = [
 function getTTSUrl(text, lang) {
   const safeText = (text || '').trim();
   return `/api/tts?tl=${lang}&q=${encodeURIComponent(safeText)}`;
+}
+
+// Hàm xáo trộn mảng ngẫu nhiên (Fisher-Yates)
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Sinh đề kiểm tra ngẫu nhiên từ TẤT CẢ bài học (không phân biệt biên dịch hay phiên dịch)
+function generateRandomQuiz() {
+  const allItems = [];
+  LESSONS_DATA.forEach((lesson) => {
+    lesson.parts.forEach((part) => {
+      part.items.forEach((item, idx) => {
+        allItems.push({
+          id: `${part.id}-${idx}`,
+          lessonTitle: lesson.title,
+          partTitle: part.title,
+          vi: item.vi,
+          ko: item.ko
+        });
+      });
+    });
+  });
+
+  const shuffled = shuffleArray(allItems);
+  const selectedTrans = shuffled.slice(0, 6);
+  const selectedInterp = shuffled.slice(6, 12);
+
+  // Phần Biên dịch: trộn 3 dạng (Dịch Việt-Hàn, Điền chỗ trống, Tìm lỗi dịch sai)
+  const translationQuestions = selectedTrans.map((item, idx) => {
+    const qType = idx % 3; // 0: dịch Việt-Hàn | 1: điền chỗ trống | 2: tìm lỗi sai
+    if (qType === 0) {
+      return {
+        ...item,
+        kind: 'translate',
+        promptLabel: 'Dịch Việt → Hàn',
+        question: item.vi,
+        answer: item.ko
+      };
+    }
+    if (qType === 1) {
+      const words = item.ko.split(/\s+/).filter(Boolean);
+      const blankIdx = words.length > 3 ? Math.floor(words.length / 2) : 0;
+      const blankWord = words[blankIdx] || '';
+      const maskedKo = words.map((w, i) => (i === blankIdx ? '________' : w)).join(' ');
+      return {
+        ...item,
+        kind: 'fillBlank',
+        promptLabel: 'Điền từ vựng / ngữ pháp vào chỗ trống',
+        question: maskedKo,
+        hintVi: item.vi,
+        answer: blankWord,
+        fullAnswer: item.ko
+      };
+    }
+    // Dạng tìm lỗi dịch sai: cố tình đổi 1 từ khóa trong bản dịch tiếng Hàn
+    const koWords = item.ko.split(/\s+/).filter(Boolean);
+    const swapIdx = koWords.length > 2 ? Math.floor(koWords.length / 2) : 0;
+    const wrongPairs = {
+      '있습니다.': '없습니다.',
+      '합니다.': '하지 않습니다.',
+      '됩니다.': '안 됩니다.',
+      '아닙니다.': '맞습니다.',
+      '좋습니다.': '나쁩니다.',
+      '필요합니다.': '불필요합니다.'
+    };
+    const originalWord = koWords[swapIdx] || '';
+    const wrongWord = wrongPairs[originalWord] || (originalWord.endsWith('다.') ? '아닙니다.' : '반대');
+    const wrongKo = koWords.map((w, i) => (i === swapIdx ? wrongWord : w)).join(' ');
+    return {
+      ...item,
+      kind: 'findError',
+      promptLabel: 'Tìm lỗi dịch sai & sửa lại cho đúng',
+      question: wrongKo,
+      hintVi: item.vi,
+      errorWord: wrongWord,
+      correctWord: originalWord,
+      answer: item.ko
+    };
+  });
+
+  // Phần Phiên dịch: chỉ đọc audio Hàn hoặc Việt ngẫu nhiên, phải nói lại -> ghi âm
+  const interpretationQuestions = selectedInterp.map((item, idx) => {
+    const isKoSource = idx % 2 === 0;
+    return {
+      ...item,
+      sourceLang: isKoSource ? 'ko' : 'vi',
+      sourceText: isKoSource ? item.ko : item.vi,
+      targetText: isKoSource ? item.vi : item.ko,
+      directionLabel: isKoSource ? 'Hàn → Việt' : 'Việt → Hàn'
+    };
+  });
+
+  return { translationQuestions, interpretationQuestions };
 }
 
 // Khóa lưu trữ danh sách tài khoản (mỗi tài khoản có tiến độ riêng)
@@ -1131,6 +1034,20 @@ export default function App() {
   const [paraInputs, setParaInputs] = useState({});
   const [paraRevealed, setParaRevealed] = useState({});
   const [showNA2Answer, setShowNA2Answer] = useState(false);
+
+  // State Kiểm tra ngẫu nhiên (Thi thử)
+  const [quizData, setQuizData] = useState(() => generateRandomQuiz());
+  const [quizSection, setQuizSection] = useState('translation'); // 'translation' | 'interpretation'
+  const [quizAnswers, setQuizAnswers] = useState({});
+  const [quizRevealed, setQuizRevealed] = useState({});
+
+  const handleRegenerateQuiz = () => {
+    stopRecording();
+    setQuizData(generateRandomQuiz());
+    setQuizAnswers({});
+    setQuizRevealed({});
+    setAudioBlobUrl(null);
+  };
 
   // State ghi âm
   const [isRecording, setIsRecording] = useState(false);
@@ -1432,10 +1349,10 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-1.5 bg-[#F4F2FA] p-1.5 rounded-2xl mb-4">
+            <div className="grid grid-cols-4 gap-1 bg-[#F4F2FA] p-1.5 rounded-2xl mb-4">
               <button
                 onClick={() => setActiveView('practice')}
-                className={`py-2 px-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                className={`py-2 px-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${
                   activeView === 'practice'
                     ? 'bg-[#121212] text-white shadow-sm'
                     : 'text-neutral-600 hover:text-black'
@@ -1444,8 +1361,18 @@ export default function App() {
                 Luyện tập
               </button>
               <button
+                onClick={() => setActiveView('quiz')}
+                className={`py-2 px-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${
+                  activeView === 'quiz'
+                    ? 'bg-[#121212] text-white shadow-sm'
+                    : 'text-neutral-600 hover:text-black'
+                }`}
+              >
+                Thi thử
+              </button>
+              <button
                 onClick={() => setActiveView('review')}
-                className={`py-2 px-2 rounded-xl text-xs font-semibold whitespace-nowrap transition relative ${
+                className={`py-2 px-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition relative ${
                   activeView === 'review'
                     ? 'bg-[#121212] text-white shadow-sm'
                     : 'text-neutral-600 hover:text-black'
@@ -1453,14 +1380,14 @@ export default function App() {
               >
                 Cần ôn
                 {reviewItems.length > 0 && (
-                  <span className="ml-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] rounded-full bg-rose-500 text-white">
+                  <span className="ml-0.5 inline-flex items-center justify-center px-1 py-0.5 text-[9px] rounded-full bg-rose-500 text-white">
                     {reviewItems.length}
                   </span>
                 )}
               </button>
               <button
                 onClick={() => setActiveView('schedule')}
-                className={`py-2 px-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                className={`py-2 px-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${
                   activeView === 'schedule'
                     ? 'bg-[#121212] text-white shadow-sm'
                     : 'text-neutral-600 hover:text-black'
@@ -1512,7 +1439,191 @@ export default function App() {
 
         {/* MAIN CONTENT */}
         <main className="flex-1 w-full min-w-0 space-y-4">
-          {activeView === 'schedule' ? (
+          {activeView === 'quiz' ? (
+            <div className="space-y-4">
+              <div className="bg-white rounded-3xl p-6 shadow-sm border border-white/80 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-xl font-bold flex items-center gap-2">
+                      <Sparkles className="w-5 h-5 text-indigo-600" />
+                      Kiểm tra ngẫu nhiên (Tổng hợp)
+                    </h2>
+                    <p className="text-xs text-neutral-500 mt-1">
+                      Xáo trộn nội dung từ tất cả bài học (không phân biệt bài biên dịch hay phiên dịch).
+                    </p>
+                  </div>
+                  <button
+                    onClick={handleRegenerateQuiz}
+                    className="px-4 py-2 rounded-2xl bg-[#121212] text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-90"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" /> Tạo đề mới ngẫu nhiên
+                  </button>
+                </div>
+
+                <div className="flex gap-2 pt-2 border-t border-neutral-100">
+                  <button
+                    onClick={() => setQuizSection('translation')}
+                    className={`px-4 py-2 rounded-2xl text-xs font-bold transition ${
+                      quizSection === 'translation'
+                        ? 'bg-[#121212] text-white'
+                        : 'bg-[#F4F2FA] text-neutral-700'
+                    }`}
+                  >
+                    Phần 1: Biên dịch ({quizData.translationQuestions.length} câu)
+                  </button>
+                  <button
+                    onClick={() => setQuizSection('interpretation')}
+                    className={`px-4 py-2 rounded-2xl text-xs font-bold transition ${
+                      quizSection === 'interpretation'
+                        ? 'bg-[#121212] text-white'
+                        : 'bg-[#F4F2FA] text-neutral-700'
+                    }`}
+                  >
+                    Phần 2: Phiên dịch — Chỉ Audio ({quizData.interpretationQuestions.length} câu)
+                  </button>
+                </div>
+              </div>
+
+              {quizSection === 'translation' ? (
+                <div className="space-y-4">
+                  {quizData.translationQuestions.map((q, idx) => {
+                    const key = `t-${idx}`;
+                    const revealed = !!quizRevealed[key];
+                    return (
+                      <div key={key} className="bg-white rounded-3xl p-5 shadow-sm border border-white/80 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#E0E7FF] text-[#3730A3]">
+                            Câu {idx + 1} • {q.promptLabel}
+                          </span>
+                          <span className="text-[11px] text-neutral-400">{q.lessonTitle}</span>
+                        </div>
+
+                        {q.hintVi && (
+                          <p className="text-xs font-medium text-neutral-600 bg-[#FEF3C7]/70 px-3 py-2 rounded-xl">
+                            Gợi ý nghĩa: {q.hintVi}
+                          </p>
+                        )}
+
+                        <p className="text-sm font-semibold text-[#1A1A1A] leading-relaxed bg-[#FAF9FD] p-3.5 rounded-2xl border border-neutral-200">
+                          {q.question}
+                        </p>
+
+                        <textarea
+                          rows={q.kind === 'fillBlank' ? 1 : 2}
+                          value={quizAnswers[key] || ''}
+                          onChange={(e) =>
+                            setQuizAnswers((prev) => ({ ...prev, [key]: e.target.value }))
+                          }
+                          placeholder={
+                            q.kind === 'fillBlank'
+                              ? 'Nhập từ/ngữ pháp cần điền...'
+                              : q.kind === 'findError'
+                              ? 'Ghi từ bị sai và câu sửa đúng...'
+                              : 'Nhập bản dịch tiếng Hàn...'
+                          }
+                          className="w-full rounded-2xl border border-neutral-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#121212]"
+                        />
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() =>
+                              setQuizRevealed((prev) => ({ ...prev, [key]: !prev[key] }))
+                            }
+                            className="px-4 py-2 rounded-xl bg-[#E0E7FF] text-[#3730A3] text-xs font-bold"
+                          >
+                            {revealed ? 'Ẩn đáp án' : 'Xem đáp án'}
+                          </button>
+                        </div>
+
+                        {revealed && (
+                          <div className="p-3.5 rounded-2xl bg-[#DCFCE7] border border-[#BBF7D0] text-sm text-[#14532D] space-y-1">
+                            {q.kind === 'findError' && (
+                              <div className="text-xs font-bold text-rose-700">
+                                Lỗi sai: &ldquo;{q.errorWord}&rdquo; → Sửa thành: &ldquo;{q.correctWord}&rdquo;
+                              </div>
+                            )}
+                            <div className="font-semibold">Đáp án chuẩn: {q.fullAnswer || q.answer}</div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {quizData.interpretationQuestions.map((q, idx) => {
+                    const key = `i-${idx}`;
+                    const revealed = !!quizRevealed[key];
+                    return (
+                      <div key={key} className="bg-white rounded-3xl p-5 shadow-sm border border-white/80 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#FFE1EC] text-[#9D174D]">
+                            Câu {idx + 1} • Chỉ Audio ({q.directionLabel})
+                          </span>
+                          <span className="text-[11px] text-neutral-400">{q.lessonTitle}</span>
+                        </div>
+
+                        <div className="bg-[#F4F2FA] rounded-2xl p-3.5 space-y-2">
+                          <div className="text-xs font-bold text-neutral-700 flex items-center gap-1.5">
+                            <Headphones className="w-4 h-4" />
+                            Nghe câu gốc rồi nói lại bằng {q.sourceLang === 'ko' ? 'Tiếng Việt' : 'Tiếng Hàn'}
+                          </div>
+                          <audio
+                            key={`${key}-${q.id}`}
+                            controls
+                            preload="metadata"
+                            src={getTTSUrl(q.sourceText, q.sourceLang)}
+                            className="w-full h-10"
+                          />
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-3 p-3 rounded-2xl bg-[#FAF9FD] border border-neutral-200">
+                          {!isRecording ? (
+                            <button
+                              onClick={startRecording}
+                              className="px-4 py-2 rounded-xl bg-[#121212] text-white text-xs font-bold flex items-center gap-1.5"
+                            >
+                              <Mic className="w-4 h-4" /> Ghi âm nói lại
+                            </button>
+                          ) : (
+                            <button
+                              onClick={stopRecording}
+                              className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold flex items-center gap-1.5 animate-pulse"
+                            >
+                              <Square className="w-4 h-4" /> Dừng ghi âm
+                            </button>
+                          )}
+                          {audioBlobUrl && (
+                            <audio controls src={audioBlobUrl} className="h-9 flex-1 min-w-[180px]" />
+                          )}
+                        </div>
+
+                        <button
+                          onClick={() =>
+                            setQuizRevealed((prev) => ({ ...prev, [key]: !prev[key] }))
+                          }
+                          className="px-4 py-2 rounded-xl bg-[#E0E7FF] text-[#3730A3] text-xs font-bold"
+                        >
+                          {revealed ? 'Ẩn văn bản & đáp án' : 'Xem câu gốc & đáp án mẫu'}
+                        </button>
+
+                        {revealed && (
+                          <div className="p-3.5 rounded-2xl bg-[#DCFCE7] border border-[#BBF7D0] text-sm text-[#14532D] space-y-1.5">
+                            <div>
+                              <strong className="text-xs uppercase">Câu gốc:</strong> {q.sourceText}
+                            </div>
+                            <div>
+                              <strong className="text-xs uppercase">Đáp án dịch:</strong> {q.targetText}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          ) : activeView === 'schedule' ? (
             <div className="bg-white rounded-3xl p-6 shadow-sm border border-white/80 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -2033,6 +2144,88 @@ export default function App() {
                         </div>
                       );
                     })}
+                  </div>
+                </div>
+              )}
+
+              {/* KHUNG BẢNG GIÁ THUÊ XE (CHỈ HIỆN Ở BÀI 3 - PHIÊN DỊCH 3) */}
+              {currentPart.id === '3-3' && (
+                <div className="bg-white rounded-3xl p-6 shadow-sm border border-white/80 space-y-5">
+                  <div>
+                    <h3 className="font-bold text-base">
+                      Bảng giá thuê xe ô tô từ Nội Bài đi Hà Nội và các tỉnh
+                    </h3>
+                    <p className="text-xs text-neutral-500">
+                      ① 노이바이에서 하노이 및 다른 지역까지의 렌터카 비용
+                    </p>
+                  </div>
+
+                  {/* Bảng Tiếng Việt */}
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-sky-200 text-xs text-center bg-white rounded-xl overflow-hidden">
+                      <thead className="bg-sky-500 text-white">
+                        <tr>
+                          <th className="border border-sky-300 p-2.5">② Loại xe</th>
+                          <th className="border border-sky-300 p-2.5">③ Nội Bài - Hà Nội</th>
+                          <th className="border border-sky-300 p-2.5">④ Đi ngoại tỉnh 1 chiều</th>
+                          <th className="border border-sky-300 p-2.5">⑤ City tour</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr className="bg-sky-50/40">
+                          <td className="border border-sky-200 p-2.5 font-semibold">5 chỗ</td>
+                          <td className="border border-sky-200 p-2.5">230.000 đồng</td>
+                          <td className="border border-sky-200 p-2.5">9.000 đồng/km</td>
+                          <td className="border border-sky-200 p-2.5">150.000 đồng/giờ</td>
+                        </tr>
+                        <tr>
+                          <td className="border border-sky-200 p-2.5 font-semibold">7 chỗ</td>
+                          <td className="border border-sky-200 p-2.5">300.000 đồng</td>
+                          <td className="border border-sky-200 p-2.5">10.000 đồng/km</td>
+                          <td className="border border-sky-200 p-2.5">180.000 đồng/giờ</td>
+                        </tr>
+                        <tr className="bg-sky-50/40">
+                          <td className="border border-sky-200 p-2.5 font-semibold">16 chỗ</td>
+                          <td className="border border-sky-200 p-2.5">450.000 đồng</td>
+                          <td className="border border-sky-200 p-2.5">11.000 đồng/km</td>
+                          <td className="border border-sky-200 p-2.5">230.000 đồng/giờ</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Bảng Tiếng Hàn */}
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-indigo-200 text-xs text-center bg-white rounded-xl overflow-hidden">
+                      <thead className="bg-[#1E3A8A] text-white">
+                        <tr>
+                          <th className="border border-indigo-300 p-2.5">② 차량 종류<br /><span className="font-normal text-[10px]">(Loại xe)</span></th>
+                          <th className="border border-indigo-300 p-2.5">③ 노이바이 - 하노이<br /><span className="font-normal text-[10px]">(Nội Bài - Hà Nội)</span></th>
+                          <th className="border border-indigo-300 p-2.5">④ 시외 편도<br /><span className="font-normal text-[10px]">(Ngoại thành 1 chiều)</span></th>
+                          <th className="border border-indigo-300 p-2.5">⑤ 시내투어<br /><span className="font-normal text-[10px]">(Tour nội thành)</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr className="bg-indigo-50/40">
+                          <td className="border border-indigo-200 p-2.5 font-semibold">5인승<br /><span className="font-normal text-[10px]">(Xe 5 chỗ)</span></td>
+                          <td className="border border-indigo-200 p-2.5">230.000동</td>
+                          <td className="border border-indigo-200 p-2.5">9.000동/km</td>
+                          <td className="border border-indigo-200 p-2.5">150.000동/시</td>
+                        </tr>
+                        <tr>
+                          <td className="border border-indigo-200 p-2.5 font-semibold">7인승<br /><span className="font-normal text-[10px]">(Xe 7 chỗ)</span></td>
+                          <td className="border border-indigo-200 p-2.5">300.000동</td>
+                          <td className="border border-indigo-200 p-2.5">10.000동/km</td>
+                          <td className="border border-indigo-200 p-2.5">180.000동/시</td>
+                        </tr>
+                        <tr className="bg-indigo-50/40">
+                          <td className="border border-indigo-200 p-2.5 font-semibold">16인승<br /><span className="font-normal text-[10px]">(Xe 16 chỗ)</span></td>
+                          <td className="border border-indigo-200 p-2.5">450.000동</td>
+                          <td className="border border-indigo-200 p-2.5">11.000동/km</td>
+                          <td className="border border-indigo-200 p-2.5">230.000동/시</td>
+                        </tr>
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               )}
